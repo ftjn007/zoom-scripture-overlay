@@ -1,0 +1,16 @@
+{
+  "name": "scripture-overlay",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Free ministry Zoom App from DeDao Institute: Bible verses on the host's camera",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "DEV_MODE=1 node server.js",
+    "test": "node test/smoke.js"
+  },
+  "engines": { "node": ">=20.12" },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

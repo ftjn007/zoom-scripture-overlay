@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scripture Overlay</title>
+  <link rel="stylesheet" href="/css/app.css">
+  <script src="https://appssdk.zoom.us/sdk.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/books.js"></script>
+  <script src="/js/panel.js" defer></script>
+</head>
+<body class="panel">
+  <header class="bar">
+    <span class="logo" aria-hidden="true"></span>
+    <h1 data-i18n="appName">Scripture Overlay</h1>
+    <select id="uiLang" aria-label="Language"></select>
+  </header>
+
+  <div class="preview-wrap">
+    <div class="preview"><div class="stage" id="preview"></div></div>
+  </div>
+  <div class="live">
+    <button class="btn primary" id="camBtn" data-i18n="camOn">Put on my camera</button>
+    <button class="btn" id="hideBtn" data-i18n="hide">Hide</button>
+    <div class="status" id="camStatus"></div>
+  </div>
+  <div class="notice" id="notice"></div>
+
+  <nav class="tabs" role="tablist">
+    <button class="active" data-tab="verses" data-i18n="tabVerses">Verses</button>
+    <button data-tab="style" data-i18n="tabStyle">Style</button>
+    <button data-tab="extras" data-i18n="tabExtras">Extras</button>
+    <button data-tab="about" data-i18n="tabAbout">About</button>
+  </nav>
+
+  <!-- Verses -->
+  <section class="tab active" id="tab-verses">
+    <label class="f" for="bible" data-i18n="version">Bible version</label>
+    <select id="bible"></select>
+    <label class="f" for="bible2" data-i18n="second">Second version</label>
+    <select id="bible2"></select>
+    <div class="hint"><a class="link" data-link="request" data-i18n="request">Request a Bible version →</a> · <a class="link" data-link="support" data-i18n="support">Support this ministry →</a></div>
+
+    <label class="f" for="ref">&nbsp;</label>
+    <input type="text" id="ref" data-i18n-ph="refPlaceholder" autocomplete="off" spellcheck="false">
+    <div class="row" style="margin-top:6px">
+      <button class="btn gold" id="showBtn" data-i18n="show">Show now</button>
+      <button class="btn" id="addBtn" data-i18n="add">Add to list</button>
+    </div>
+    <div class="msg" id="refMsg"></div>
+
+    <label class="f" data-i18n="list">Sermon list</label>
+    <ul class="list" id="list"></ul>
+    <div class="controls">
+      <button class="btn" id="prevBtn" data-i18n="prev">◀ Prev</button>
+      <button class="btn primary" id="nextBtn" data-i18n="next">Next ▶</button>
+    </div>
+    <div class="row" style="margin-top:6px">
+      <div class="hint" data-i18n="keys"></div>
+      <button class="btn auto" id="clearBtn" data-i18n="clear">Clear list</button>
+    </div>
+  </section>
+
+  <!-- Style -->
+  <section class="tab" id="tab-style">
+    <label class="f" data-i18n="font">Font</label>
+    <div class="chips" id="fontChips"></div>
+    <label class="f" data-i18n="color">Text color</label>
+    <div class="swatches" id="colorSw"></div>
+    <label class="f" data-i18n="box">Text background</label>
+    <div class="chips" id="boxChips"></div>
+    <label class="f" data-i18n="size">Size</label>
+    <div class="chips" id="sizeChips"></div>
+    <label class="f" data-i18n="position">Position</label>
+    <div class="chips" id="posChips"></div>
+    <label class="check"><input type="checkbox" id="showRef" checked> <span data-i18n="showRef">Show reference line</span></label>
+    <div class="hint" data-i18n="mirrorNote"></div>
+  </section>
+
+  <!-- Extras -->
+  <section class="tab" id="tab-extras">
+    <label class="f" data-i18n="icons">Icon on camera</label>
+    <div class="icons" id="iconGrid"></div>
+    <label class="f" data-i18n="iconCorner">Icon corner</label>
+    <div class="chips" id="iconCorner"></div>
+
+    <label class="f" data-i18n="image">Your image</label>
+    <div class="row">
+      <button class="btn" id="uploadBtn" data-i18n="upload">Upload small image</button>
+      <button class="btn auto" id="removeImg" data-i18n="removeImage">Remove image</button>
+    </div>
+    <input type="file" id="file" accept="image/png,image/jpeg,image/webp" hidden>
+    <div class="chips" id="imageCorner" style="margin-top:6px"></div>
+    <div class="hint" data-i18n="imageHint"></div>
+    <div class="msg err" id="imgMsg"></div>
+
+    <label class="f" data-i18n="customText">Custom text</label>
+    <input type="text" id="ctTitle" data-i18n-ph="customTitle" maxlength="80">
+    <textarea id="ctBody" data-i18n-ph="customBody" maxlength="400" style="margin-top:6px"></textarea>
+    <div class="row" style="margin-top:6px">
+      <button class="btn gold" id="ctShow" data-i18n="showText">Show text</button>
+      <button class="btn" id="ctAdd" data-i18n="addText">Add text to list</button>
+    </div>
+    <div class="hint" data-i18n="lyricsNote"></div>
+  </section>
+
+  <!-- About -->
+  <section class="tab" id="tab-about">
+    <p data-i18n="about"></p>
+    <label class="f" data-i18n="copyright">Copyright</label>
+    <div id="copyrights"></div>
+    <p class="hint">Scripture Overlay v0.1 · DeDao Institute · <a class="link" data-link="apps">dedaoinst.org/apps</a></p>
+  </section>
+
+  <footer class="ministry">
+    <div data-i18n="ministry">This app is a free ministry of DeDao Institute.</div>
+    <div class="links">
+      <a class="link" data-link="support" data-i18n="support">Support this ministry →</a>
+      <a class="link" data-link="partner" data-i18n="partner">Churches: partner with DeDao →</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,73 @@
+# Security checks for Scripture Overlay.
+#  - Runs on every push and pull request, and every Monday.
+#  - SAST: Semgrep static analysis of the source code.
+#  - Dependencies: npm audit (known vulnerabilities in libraries).
+#  - Secrets: Gitleaks (passwords or keys accidentally committed).
+#  - Tests: the automated smoke tests.
+#  - DAST: OWASP ZAP baseline scan of the live site (weekly or on demand),
+#          using the repository variable APP_URL (Settings → Secrets and variables → Actions → Variables).
+name: security
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 9 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  code-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm ci
+      - name: Automated tests
+        run: npm test
+      - name: Dependency vulnerabilities (npm audit)
+        run: npm audit --omit=dev --audit-level=high
+      - name: SAST (Semgrep) — full report
+        run: |
+          docker run --rm -v "$PWD:/src" -w /src semgrep/semgrep \
+            semgrep scan --config p/javascript --config p/nodejs --config p/secrets \
+            --exclude node_modules --exclude test --metrics=off --json -o semgrep-report.json || true
+      - name: SAST (Semgrep) — fail on high-severity findings
+        run: |
+          docker run --rm -v "$PWD:/src" -w /src semgrep/semgrep \
+            semgrep scan --config p/javascript --config p/nodejs --config p/secrets \
+            --exclude node_modules --exclude test --metrics=off --severity ERROR --error
+      - name: Save the SAST report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: semgrep-report
+          path: semgrep-report.json
+      - name: Secret scanning (Gitleaks)
+        run: docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:latest detect --source=/repo --no-banner -v
+
+  dast:
+    # Scans the deployed site from the outside, like an attacker would (passive, safe for production).
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - name: OWASP ZAP baseline scan
+        env:
+          APP_URL: ${{ vars.APP_URL }}
+        run: |
+          if [ -z "$APP_URL" ]; then echo "Set the APP_URL repository variable first."; exit 1; fi
+          mkdir -p zap && chmod 777 zap
+          docker run --rm -v "$PWD/zap:/zap/wrk:rw" ghcr.io/zaproxy/zaproxy:stable \
+            zap-baseline.py -t "$APP_URL/pricing" -r zap-report.html -J zap-report.json -I
+      - name: Save the ZAP report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zap-report
+          path: zap/
