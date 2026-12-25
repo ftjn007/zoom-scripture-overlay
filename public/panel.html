@@ -11,9 +11,18 @@
   <script src="/js/panel.js" defer></script>
 </head>
 <body class="panel">
+  <!-- Opening screen: everyone who opens the app sees who provides it -->
+  <div class="splash" id="splash" aria-hidden="true">
+    <img src="/img/dedao.svg" alt="">
+    <div class="s-app" data-i18n="appName">Scripture Overlay</div>
+    <div class="s-org" data-i18n="byOrg">A free ministry of DeDao Institute</div>
+  </div>
   <header class="bar">
-    <span class="logo" aria-hidden="true"></span>
-    <h1 data-i18n="appName">Scripture Overlay</h1>
+    <img class="logo" src="/img/dedao.svg" alt="DeDao Institute 得道學院">
+    <div class="titles">
+      <h1 data-i18n="appName">Scripture Overlay</h1>
+      <div class="org" data-i18n="orgName">DeDao Institute · 得道學院</div>
+    </div>
     <select id="uiLang" aria-label="Language"></select>
   </header>
 
@@ -114,7 +123,7 @@
   </section>
 
   <footer class="ministry">
-    <div data-i18n="ministry">This app is a free ministry of DeDao Institute.</div>
+    <div class="mrow"><img src="/img/dedao.svg" alt=""><span data-i18n="ministry">This app is a free ministry of DeDao Institute.</span></div>
     <div class="links">
       <a class="link" data-link="support" data-i18n="support">Support this ministry →</a>
       <a class="link" data-link="partner" data-i18n="partner">Churches: partner with DeDao →</a>

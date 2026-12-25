@@ -350,6 +350,8 @@
   function showNotice(text) { $('#notice').textContent = text || ''; }
 
   // ---- Start-up --------------------------------------------------------------------------
+  // Opening screen with the DeDao logo for 2 seconds, every time the app opens.
+  setTimeout(() => { const sp = $('#splash'); if (sp) { sp.classList.add('gone'); setTimeout(() => sp.remove(), 600); } }, 2000);
   renderStyleControls();
   renderList();
   update();

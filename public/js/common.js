@@ -18,6 +18,7 @@
   // --- Interface language: English, Español, 繁體中文, 简体中文 ------------------------
   const STR = {
     en: {
+      byOrg: 'A free ministry of DeDao Institute · 得道學院', orgName: 'DeDao Institute · 得道學院',
       appName: 'Scripture Overlay', tabVerses: 'Verses', tabStyle: 'Style', tabExtras: 'Extras', tabAbout: 'About',
       version: 'Bible version', second: 'Second version (side by side)', none: 'None',
       refPlaceholder: 'e.g. John 3:16-18', show: 'Show now', add: 'Add to list',
@@ -48,6 +49,7 @@
       tooLong: 'Long passage: showing the first 6 verses.', loading: 'Loading…', lang: 'Language',
     },
     es: {
+      byOrg: 'Un ministerio gratuito de DeDao Institute · 得道學院', orgName: 'DeDao Institute · 得道學院',
       appName: 'Versículos en Pantalla', tabVerses: 'Versículos', tabStyle: 'Estilo', tabExtras: 'Extras', tabAbout: 'Acerca de',
       version: 'Versión de la Biblia', second: 'Segunda versión (lado a lado)', none: 'Ninguna',
       refPlaceholder: 'p. ej. Juan 3:16-18', show: 'Mostrar ahora', add: 'Añadir a la lista',
@@ -78,6 +80,7 @@
       tooLong: 'Pasaje largo: se muestran los primeros 6 versículos.', loading: 'Cargando…', lang: 'Idioma',
     },
     'zh-Hant': {
+      byOrg: '得道學院 DeDao Institute 免費事工', orgName: '得道學院 · DeDao Institute',
       appName: '經文字幕', tabVerses: '經文', tabStyle: '樣式', tabExtras: '圖示與文字', tabAbout: '關於',
       version: '聖經譯本', second: '第二譯本（對照顯示）', none: '不使用',
       refPlaceholder: '例如：約翰福音 3:16-18', show: '立即顯示', add: '加入清單',
@@ -108,6 +111,7 @@
       tooLong: '經文較長，只顯示前 6 節。', loading: '載入中…', lang: '語言',
     },
     'zh-Hans': {
+      byOrg: '得道学院 DeDao Institute 免费事工', orgName: '得道学院 · DeDao Institute',
       appName: '经文字幕', tabVerses: '经文', tabStyle: '样式', tabExtras: '图标与文字', tabAbout: '关于',
       version: '圣经译本', second: '第二译本（对照显示）', none: '不使用',
       refPlaceholder: '例如：约翰福音 3:16-18', show: '立即显示', add: '加入清单',
