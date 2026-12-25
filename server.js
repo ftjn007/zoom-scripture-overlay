@@ -17,12 +17,12 @@ const { decryptWithAny } = require('./lib/zoomContext');
 const bible = require('./lib/bible');
 
 const PORT = process.env.PORT || 3000;
-const CLIENT_ID = process.env.ZOOM_CLIENT_ID || '';
-const CLIENT_SECRET = process.env.ZOOM_CLIENT_SECRET || '';
-const DEV_CLIENT_SECRET = process.env.ZOOM_DEV_CLIENT_SECRET || '';
-const REDIRECT_URL = process.env.ZOOM_REDIRECT_URL || '';
+const CLIENT_ID = (process.env.ZOOM_CLIENT_ID || '').trim();
+const CLIENT_SECRET = (process.env.ZOOM_CLIENT_SECRET || '').trim();
+const DEV_CLIENT_SECRET = (process.env.ZOOM_DEV_CLIENT_SECRET || '').trim();
+const REDIRECT_URL = (process.env.ZOOM_REDIRECT_URL || '').trim();
 const SESSION_SECRET = process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex');
-const WEBHOOK_SECRET = process.env.ZOOM_WEBHOOK_SECRET || '';
+const WEBHOOK_SECRET = (process.env.ZOOM_WEBHOOK_SECRET || '').trim();
 const DEV_MODE = process.env.DEV_MODE === '1';
 
 // Links shown in the app footer (all lead to DeDao's website).
@@ -153,32 +153,11 @@ app.get('/auth/install', (req, res) => {
   res.redirect(url.toString());
 });
 
-app.get('/auth/callback', async (req, res) => {
-  const code = req.query.code;
-  if (!code) return res.status(400).send('Missing code.');
-  try {
-    const r = await fetch('https://zoom.us/oauth/token', {
-      method: 'POST',
-      headers: {
-        Authorization: 'Basic ' + Buffer.from(`${CLIENT_ID}:${CLIENT_SECRET}`).toString('base64'),
-        'Content-Type': 'application/x-www-form-urlencoded',
-      },
-      body: new URLSearchParams({ grant_type: 'authorization_code', code, redirect_uri: REDIRECT_URL }),
-    });
-    if (!r.ok) {
-      const text = (await r.text()).slice(0, 300);
-      console.error(`OAuth token exchange failed: HTTP ${r.status} ${text}`);
-      // Zoom's reason holds no secrets ("Invalid client_id or client_secret", "Redirect URI mismatch"…).
-      let reason = '';
-      try { const j = JSON.parse(text); reason = [j.error, j.reason || j.error_description].filter(Boolean).join(': '); } catch {}
-      return res.status(500).type('text').send(`Install failed (${r.status}). Zoom says: ${reason || 'no reason given'}`);
-    }
-    await r.json(); // token deliberately not stored
-    res.sendFile(path.join(__dirname, 'public', 'installed.html'));
-  } catch (e) {
-    console.error('Install error:', e.message);
-    res.status(500).send('Install failed. Check server logs.');
-  }
+app.get('/auth/callback', (req, res) => {
+  // Zoom has completed the install by the time it sends the user here. This app calls no
+  // Zoom REST API, so it never exchanges the code for a token: nothing to store or leak.
+  if (!req.query.code) return res.status(400).send('Missing code.');
+  res.sendFile(path.join(__dirname, 'public', 'installed.html'));
 });
 
 // --- Zoom event notifications (uninstall). Nothing is stored, so we just acknowledge. --
