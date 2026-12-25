@@ -166,8 +166,12 @@ app.get('/auth/callback', async (req, res) => {
       body: new URLSearchParams({ grant_type: 'authorization_code', code, redirect_uri: REDIRECT_URL }),
     });
     if (!r.ok) {
-      console.error(`OAuth token exchange failed: HTTP ${r.status} ${(await r.text()).slice(0, 300)}`);
-      return res.status(500).send(`Install failed (${r.status}). The server log has Zoom's reason.`);
+      const text = (await r.text()).slice(0, 300);
+      console.error(`OAuth token exchange failed: HTTP ${r.status} ${text}`);
+      // Zoom's reason holds no secrets ("Invalid client_id or client_secret", "Redirect URI mismatch"…).
+      let reason = '';
+      try { const j = JSON.parse(text); reason = [j.error, j.reason || j.error_description].filter(Boolean).join(': '); } catch {}
+      return res.status(500).type('text').send(`Install failed (${r.status}). Zoom says: ${reason || 'no reason given'}`);
     }
     await r.json(); // token deliberately not stored
     res.sendFile(path.join(__dirname, 'public', 'installed.html'));
