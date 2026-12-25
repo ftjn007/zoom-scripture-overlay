@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" aria-label="Scripture Overlay icon: a speaker on a video screen with a gold verse caption"><rect width="512" height="512" fill="#F6F1E7"></rect>
+<rect x="72" y="96" width="368" height="300" rx="40" fill="#1F3566"></rect>
+<circle cx="256" cy="186" r="46" fill="#3D5A93"></circle>
+<path d="M164 330 C170 270 210 244 256 244 C302 244 342 270 348 330 Z" fill="#3D5A93"></path>
+<rect x="374" y="124" width="14" height="52" rx="4" fill="#C59B6E"></rect>
+<rect x="360" y="138" width="42" height="14" rx="4" fill="#C59B6E"></rect>
+<rect x="100" y="292" width="312" height="132" rx="26" fill="#C59B6E"></rect>
+<rect x="132" y="326" width="248" height="16" rx="8" fill="#1F3566"></rect>
+<rect x="132" y="356" width="186" height="16" rx="8" fill="#1F3566" opacity="0.7"></rect>
+<rect x="132" y="386" width="96" height="12" rx="6" fill="#1F3566" opacity="0.45"></rect>
+</svg>
