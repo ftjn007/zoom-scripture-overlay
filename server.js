@@ -194,7 +194,19 @@ app.post('/webhooks/zoom', express.json({ limit: '64kb', verify: (req, res, buf)
   res.json({ ok: true });
 });
 
-app.get('/healthz', (req, res) => res.json({ ok: true }));
+// Health check. Also shows whether the API.Bible key works (never the key itself).
+app.get('/healthz', async (req, res) => {
+  const out = { ok: true, bible: bible.usingMock ? 'sample (no API_BIBLE_KEY)' : 'live' };
+  if (!bible.usingMock) {
+    try {
+      const list = await bible.listBibles();
+      out.versions = list.map((b) => `${b.abbr} [${b.lang}]`);
+    } catch (e) {
+      out.bible = 'error: ' + (e.code || 'bible_service');
+    }
+  }
+  res.json(out);
+});
 
 // Public pages for the Zoom Marketplace listing.
 const ORG = process.env.ORG_NAME || 'DeDao Institute';
