@@ -27,10 +27,10 @@ const DEV_MODE = process.env.DEV_MODE === '1';
 
 // Links shown in the app footer (all lead to DeDao's website).
 const LINKS = {
-  support: process.env.SUPPORT_URL || 'https://dedaoinst.org/support',
-  partner: process.env.PARTNER_URL || 'https://dedaoinst.org/partner',
-  request: process.env.REQUEST_VERSION_URL || 'https://dedaoinst.org/apps#request-version',
-  apps: process.env.APPS_URL || 'https://dedaoinst.org/apps',
+  support: process.env.SUPPORT_URL || 'https://www.dedaoinst.org/donate/',
+  partner: process.env.PARTNER_URL || 'https://www.dedaoinst.org/apps/#partner',
+  request: process.env.REQUEST_VERSION_URL || 'https://www.dedaoinst.org/apps/#request-version',
+  apps: process.env.APPS_URL || 'https://www.dedaoinst.org/apps/',
 };
 
 const app = express();
