@@ -274,6 +274,12 @@
       }
       stage.appendChild(block);
     }
+    // App name and credit: always shown, so everyone in the meeting sees it.
+    // Moves to the bottom when the verse sits at the top.
+    const credit = document.createElement('div');
+    credit.className = `credit ${s.position === 'top' ? 'at-bottom' : 'at-top'}`;
+    credit.textContent = 'ShowBible · © DeDao Institute 2026';
+    stage.appendChild(credit);
     if (ex.icon && ICONS[ex.icon]) {
       const i = document.createElement('div');
       i.className = `icon corner-${ex.iconCorner || 'tr'}`;

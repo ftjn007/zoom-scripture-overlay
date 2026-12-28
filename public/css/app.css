@@ -30,6 +30,9 @@
 .stage.box-wine .block { background: rgba(98, 18, 38, .92); }
 .stage.box-none .block { background: none; text-shadow: 0 0 .25em #000, 0 .08em .18em #000, 0 0 .6em rgba(0,0,0,.8); }
 
+.stage .credit { position: absolute; left: 0; right: 0; text-align: center; color: #E2BC7E; font-family: system-ui, sans-serif; font-size: 2.6cqw; font-weight: 600; letter-spacing: .04em; text-shadow: 0 0 .3em rgba(0,0,0,.85), 0 .06em .15em #000; pointer-events: none; }
+.stage .credit.at-top { top: 3cqh; }
+.stage .credit.at-bottom { bottom: 2.5cqh; }
 .stage .icon { position: absolute; width: 8cqw; height: 8cqw; color: var(--icon-color, var(--color)); filter: drop-shadow(0 0 .4cqw rgba(0,0,0,.7)); }
 .stage .icon svg { width: 100%; height: 100%; }
 .stage .userimg { position: absolute; max-width: 16cqw; max-height: 16cqh; object-fit: contain; filter: drop-shadow(0 0 .4cqw rgba(0,0,0,.5)); }
@@ -73,7 +76,6 @@ header.bar select option { color: #000; }
 .preview::before { content: ""; position: absolute; left: 50%; top: 18%; width: 22%; aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; background: rgba(255,255,255,.12); }
 .preview::after { content: ""; position: absolute; left: 50%; top: 52%; width: 40%; height: 60%; transform: translateX(-50%); border-radius: 45% 45% 0 0; background: rgba(255,255,255,.1); }
 .preview .stage { position: relative; z-index: 1; }
-.preview .credit { position: absolute; top: 5%; left: 0; right: 0; text-align: center; z-index: 0; color: #E2BC7E; font-size: 11px; font-weight: 600; letter-spacing: .04em; text-shadow: 0 1px 2px rgba(0,0,0,.45); pointer-events: none; }
 
 .live { display: flex; gap: 6px; padding: 8px 12px; align-items: center; flex-wrap: wrap; }
 .status { font-size: 12px; color: var(--muted); flex: 1 1 100%; }

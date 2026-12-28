@@ -3,6 +3,7 @@
 (async function () {
   const stage = document.getElementById('stage');
   let state = null;
+  SO.render(stage, {}); // show the app name and credit right away
 
   SO.listen((d) => {
     if (d.type === 'so-state' && d.state) {
