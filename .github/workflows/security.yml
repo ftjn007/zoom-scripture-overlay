@@ -1,4 +1,4 @@
-# Security checks for Scripture Overlay.
+# Security checks for ShowBible.
 #  - Runs on every push and pull request, and every Monday.
 #  - SAST: Semgrep static analysis of the source code.
 #  - Dependencies: npm audit (known vulnerabilities in libraries).

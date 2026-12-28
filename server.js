@@ -1,4 +1,4 @@
-// Scripture Overlay — a free ministry Zoom App from DeDao Institute (得道學院).
+// ShowBible — a free ministry Zoom App from DeDao Institute (得道學院).
 // Shows Bible verses on the host's own camera video (Zoom Camera Mode).
 //
 // Two views of one app:
@@ -209,7 +209,7 @@ app.use(express.static(path.join(__dirname, 'public'), { index: false }));
 app.get('/', (req, res) => res.redirect('/docs'));
 
 const server = app.listen(PORT, () => {
-  console.log(`Scripture Overlay on http://localhost:${PORT}${DEV_MODE ? '  (DEV_MODE)' : ''}${bible.usingMock ? '  [no API_BIBLE_KEY: sample verses only]' : ''}`);
+  console.log(`ShowBible on http://localhost:${PORT}${DEV_MODE ? '  (DEV_MODE)' : ''}${bible.usingMock ? '  [no API_BIBLE_KEY: sample verses only]' : ''}`);
   if (DEV_MODE) {
     console.log(`  Host panel: http://localhost:${PORT}/app?view=panel`);
     console.log(`  Overlay:    http://localhost:${PORT}/app?view=overlay   (open both; they talk to each other)`);

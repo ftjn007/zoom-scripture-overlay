@@ -19,7 +19,7 @@
   const STR = {
     en: {
       byOrg: 'A free ministry of DeDao Institute · 得道學院', orgName: 'DeDao Institute · 得道學院',
-      appName: 'Scripture Overlay', tabVerses: 'Verses', tabStyle: 'Style', tabExtras: 'Extras', tabAbout: 'About',
+      appName: 'ShowBible', tabVerses: 'Verses', tabStyle: 'Style', tabExtras: 'Extras', tabAbout: 'About',
       version: 'Bible version', second: 'Second version (side by side)', none: 'None',
       refPlaceholder: 'e.g. John 3:16-18', show: 'Show now', add: 'Add to list',
       list: 'Sermon list', listEmpty: 'Add verses before the service, then click Next during the sermon.',
@@ -50,7 +50,7 @@
     },
     es: {
       byOrg: 'Un ministerio gratuito de DeDao Institute · 得道學院', orgName: 'DeDao Institute · 得道學院',
-      appName: 'Versículos en Pantalla', tabVerses: 'Versículos', tabStyle: 'Estilo', tabExtras: 'Extras', tabAbout: 'Acerca de',
+      appName: 'ShowBible', tabVerses: 'Versículos', tabStyle: 'Estilo', tabExtras: 'Extras', tabAbout: 'Acerca de',
       version: 'Versión de la Biblia', second: 'Segunda versión (lado a lado)', none: 'Ninguna',
       refPlaceholder: 'p. ej. Juan 3:16-18', show: 'Mostrar ahora', add: 'Añadir a la lista',
       list: 'Lista del sermón', listEmpty: 'Añada versículos antes del servicio y pulse Siguiente durante el sermón.',
@@ -81,7 +81,7 @@
     },
     'zh-Hant': {
       byOrg: '得道學院 DeDao Institute 免費事工', orgName: '得道學院 · DeDao Institute',
-      appName: '經文字幕', tabVerses: '經文', tabStyle: '樣式', tabExtras: '圖示與文字', tabAbout: '關於',
+      appName: 'ShowBible', tabVerses: '經文', tabStyle: '樣式', tabExtras: '圖示與文字', tabAbout: '關於',
       version: '聖經譯本', second: '第二譯本（對照顯示）', none: '不使用',
       refPlaceholder: '例如：約翰福音 3:16-18', show: '立即顯示', add: '加入清單',
       list: '講道經文清單', listEmpty: '聚會前先加入經文，講道時按「下一節」即可。',
@@ -112,7 +112,7 @@
     },
     'zh-Hans': {
       byOrg: '得道学院 DeDao Institute 免费事工', orgName: '得道学院 · DeDao Institute',
-      appName: '经文字幕', tabVerses: '经文', tabStyle: '样式', tabExtras: '图标与文字', tabAbout: '关于',
+      appName: 'ShowBible', tabVerses: '经文', tabStyle: '样式', tabExtras: '图标与文字', tabAbout: '关于',
       version: '圣经译本', second: '第二译本（对照显示）', none: '不使用',
       refPlaceholder: '例如：约翰福音 3:16-18', show: '立即显示', add: '加入清单',
       list: '讲道经文清单', listEmpty: '聚会前先加入经文，讲道时按“下一节”即可。',

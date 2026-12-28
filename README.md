@@ -1,4 +1,4 @@
-# Scripture Overlay for Zoom · 經文字幕 · Versículos en Pantalla
+# ShowBible for Zoom · 經文字幕 · Versículos en pantalla
 
 A free ministry Zoom App from **DeDao Institute (得道學院)**. The host shows Bible verses on their own camera video, and everyone in the meeting sees them, on any device, with nothing to install.
 
@@ -68,7 +68,7 @@ marketplace.zoom.us → **Develop → Build App → General App**
    `getRunningContext, getUserContext, openUrl, showNotification, runRenderingContext, closeRenderingContext, onRenderedAppOpened, drawParticipant, clearParticipant, drawWebView, clearWebView, postMessage, onMessage, getVideoState, setVideoState, onMyMediaChange`
 4. **Scopes:** `zoomapp:inmeeting`. Description: "Shows Bible verses chosen by the host on the host's own camera video during a meeting."
 5. **Event subscription:** `https://YOUR-DOMAIN/webhooks/zoom` with the app's Secret Token (`ZOOM_WEBHOOK_SECRET`); subscribe to *App deauthorized*.
-6. **Local Test → Add App Now**, start a meeting, open **Apps → Scripture Overlay**.
+6. **Local Test → Add App Now**, start a meeting, open **Apps → ShowBible**.
 7. For the listing: Privacy `/privacy`, Terms `/terms`, Support `/support`, Docs `/docs`. Pricing: **Free**.
 
 ## 5. Test before Sunday (important)
