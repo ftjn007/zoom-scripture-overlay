@@ -4,8 +4,8 @@
 #  - Dependencies: npm audit (known vulnerabilities in libraries).
 #  - Secrets: Gitleaks (passwords or keys accidentally committed).
 #  - Tests: the automated smoke tests.
-#  - DAST: OWASP ZAP baseline scan of the live site (weekly or on demand),
-#          using the repository variable APP_URL (Settings → Secrets and variables → Actions → Variables).
+#  - DAST: OWASP ZAP baseline scan of the live site at https://showbible.dedaoinst.org
+#          (on every push to main, weekly and on demand; APP_URL repository variable overrides it).
 name: security
 
 on:
@@ -54,17 +54,17 @@ jobs:
 
   dast:
     # Scans the deployed site from the outside, like an attacker would (passive, safe for production).
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - name: OWASP ZAP baseline scan
         env:
-          APP_URL: ${{ vars.APP_URL }}
+          APP_URL: ${{ vars.APP_URL || 'https://showbible.dedaoinst.org' }}
         run: |
           if [ -z "$APP_URL" ]; then echo "Set the APP_URL repository variable first."; exit 1; fi
           mkdir -p zap && chmod 777 zap
           docker run --rm -v "$PWD/zap:/zap/wrk:rw" ghcr.io/zaproxy/zaproxy:stable \
-            zap-baseline.py -t "$APP_URL/pricing" -r zap-report.html -J zap-report.json -I
+            zap-baseline.py -t "$APP_URL/docs" -r zap-report.html -J zap-report.json -I
       - name: Save the ZAP report
         if: always()
         uses: actions/upload-artifact@v4
