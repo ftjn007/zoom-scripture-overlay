@@ -41,6 +41,8 @@ app.use((req, res, next) => {
   res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'same-origin');
+  // Camera and microphone are left alone: Zoom draws the camera itself in Camera Mode.
+  res.setHeader('Permissions-Policy', 'geolocation=(), payment=(), usb=(), midi=(), serial=()');
   res.setHeader(
     'Content-Security-Policy',
     [
@@ -51,6 +53,9 @@ app.use((req, res, next) => {
       "img-src 'self' data: blob:",
       "connect-src 'self' https://fums.api.bible https://*.api.bible",
       "frame-ancestors 'self'",
+      "form-action 'self'",
+      "base-uri 'self'",
+      "object-src 'none'",
     ].join('; ')
   );
   next();

@@ -37,7 +37,7 @@ jobs:
         run: |
           docker run --rm -v "$PWD:/src" -w /src semgrep/semgrep \
             semgrep scan --config p/javascript --config p/nodejs --config p/secrets \
-            --exclude node_modules --exclude test --metrics=off --json -o semgrep-report.json || true
+            --exclude node_modules --exclude test --metrics=off --json-output=semgrep-report.json --text || true
       - name: SAST (Semgrep) — fail on high-severity findings
         run: |
           docker run --rm -v "$PWD:/src" -w /src semgrep/semgrep \
