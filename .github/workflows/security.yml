@@ -57,6 +57,9 @@ jobs:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     steps:
+      - name: Wait for the new release to finish deploying
+        if: github.event_name == 'push'
+        run: sleep 180
       - name: OWASP ZAP baseline scan
         env:
           APP_URL: ${{ vars.APP_URL || 'https://showbible.dedaoinst.org' }}

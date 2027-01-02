@@ -264,12 +264,19 @@
       for (const p of parts) {
         const col = document.createElement('div');
         col.className = 'part';
-        if (p.title) col.insertAdjacentHTML('beforeend', `<div class="title">${esc(p.title)}</div>`);
+        const add = (cls, fill) => { const d = document.createElement('div'); d.className = cls; fill(d); col.appendChild(d); };
+        if (p.title) add('title', (d) => { d.textContent = p.title; });
         if (p.verses) {
           const many = p.verses.length > 1;
-          col.insertAdjacentHTML('beforeend', `<div class="text">${p.verses.map((v) => (many && v.n ? `<sup>${v.n}</sup>` : '') + esc(v.text)).join(' ')}</div>`);
-        } else if (p.text) col.insertAdjacentHTML('beforeend', `<div class="text">${esc(p.text).replace(/\n/g, '<br>')}</div>`);
-        if (p.label && s.showRef !== false) col.insertAdjacentHTML('beforeend', `<div class="ref">${esc(p.label)}</div>`);
+          add('text', (d) => p.verses.forEach((v, i) => {
+            if (i) d.append(' ');
+            if (many && v.n) { const sup = document.createElement('sup'); sup.textContent = String(v.n); d.appendChild(sup); }
+            d.append(String(v.text || ''));
+          }));
+        } else if (p.text) {
+          add('text', (d) => String(p.text).split('\n').forEach((line, i) => { if (i) d.appendChild(document.createElement('br')); d.append(line); }));
+        }
+        if (p.label && s.showRef !== false) add('ref', (d) => { d.textContent = p.label; });
         block.appendChild(col);
       }
       stage.appendChild(block);
