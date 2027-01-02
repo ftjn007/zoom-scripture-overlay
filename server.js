@@ -194,7 +194,7 @@ app.get('/healthz', async (req, res) => {
 // Public pages for the Zoom Marketplace listing.
 const ORG = process.env.ORG_NAME || 'DeDao Institute';
 const SUPPORT_EMAIL = process.env.SUPPORT_EMAIL || 'info@dedaoinst.org';
-const POLICY_DATE = process.env.POLICY_DATE || 'December 20, 2026';
+const POLICY_DATE = process.env.POLICY_DATE || 'January 2, 2027';
 const escHtml = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 app.get(['/docs', '/privacy', '/terms', '/support'], (req, res) => {
   const html = fs.readFileSync(path.join(__dirname, 'public', req.path.slice(1) + '.html'), 'utf8')
